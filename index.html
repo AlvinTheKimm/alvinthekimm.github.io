@@ -13,6 +13,9 @@
   a { display:inline-block; background:#97f4d2; color:#101627; padding:13px 24px;
     border-radius:30px; font-weight:700; font-size:16px; text-decoration:none }
   a:hover,a:focus-visible { background:white }
+  .links { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:0 20px }
+  .profile { background:transparent; color:#97f4d2; border:1px solid #97f4d2 }
+  .profile:hover,.profile:focus-visible { color:#101627 }
 </style>
 <main>
   <svg viewBox="0 0 60 34" aria-hidden="true" fill="#97f4d2">
@@ -22,7 +25,10 @@
     <path d="M34 19h5v5h-5zM40 13h5v5h-5z"/>
   </svg>
   <h1>AlvinTheKimm</h1>
-  <p>Games and projects coming soon.</p>
-  <a href="https://github.com/AlvinTheKimm">View GitHub profile ↗</a>
+  <p>Explore Starfall Hollow in a Christmas adventure.</p>
+  <div class="links">
+    <a href="/games/christmas-adventure/">Play Alvin and Sydney’s Christmas Adventure</a>
+    <a class="profile" href="https://github.com/AlvinTheKimm">View GitHub profile ↗</a>
+  </div>
 </main>
 </html>
