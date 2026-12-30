@@ -1,0 +1,164 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Alvin and Sydney’s Christmas Adventure</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}
+body{margin:0;background:#112343;color:#fff9e9;font:16px system-ui;overflow:hidden}
+canvas,main{position:absolute;inset:0}
+main{background:linear-gradient(90deg,#071933f7,#0a1a38cc 29%,transparent 68%);display:flex;flex-direction:column;justify-content:center;padding-left:8vw}
+small{font:bold 11px system-ui;letter-spacing:3px;color:#ffdc96}
+h1{font:normal clamp(32px,min(5.6vw,8.6vh),96px)/.91 Georgia;margin:2vh 0 5vh;letter-spacing:-.05em}
+em{color:#ffd892}
+section{width:min(360px,84vw);display:grid;gap:1.3vh}
+button,aside,footer{background:#0c2343cc;border:1px solid #adcaf44a;border-radius:12px;color:inherit;padding:14px 20px;font:600 15px system-ui}
+button{cursor:pointer;display:flex;align-items:center;gap:18px;min-height:7vh}
+b{font:italic 22px Georgia;opacity:.75}
+button span{margin-left:auto;font-size:24px}
+button:disabled{cursor:default;color:#b2c4dc}
+i{margin-left:auto;border:1.6px solid;border-radius:3px;width:14px;height:11px;position:relative;margin-top:5px}
+i:before{content:"";position:absolute;border:1.6px solid;border-bottom:none;border-radius:8px 8px 0 0;width:7px;height:7px;top:-9px;left:1px}
+section button:enabled{background:linear-gradient(115deg,#fff2cd,#ffc36c);color:#302239;border-color:#fff1bd;box-shadow:0 4px 24px #ffb55733}
+button:enabled:hover{filter:brightness(1.14);transform:translateY(-2px)}
+nav{position:absolute;inset:0;pointer-events:none}
+nav button,nav div{pointer-events:auto;position:absolute}
+#back{top:16px;left:16px;min-height:0}
+#bag-button{top:50%;left:18px;transform:translateY(-50%);min-height:0;width:58px;height:66px;padding:0;background:transparent;border:0;display:grid;place-items:center;isolation:isolate;filter:drop-shadow(0 2px 4px #10243a99)}
+#bag-button:before{content:"";position:absolute;inset:13px 5px 3px;border:2px solid #c2dfed;border-radius:18px 18px 12px 12px;background:linear-gradient(#f3fbff 0 16%,#769db2 17% 39%,#325770 40% 100%);box-shadow:inset 5px 0 #ffffff24,inset -5px 0 #172a3955;z-index:-1}
+#bag-button:after{content:"";position:absolute;left:19px;top:5px;width:20px;height:15px;border:4px solid #86b7ca;border-bottom:0;border-radius:9px 9px 0 0;z-index:-2}
+#bag-button span{display:grid;place-items:center;margin-top:17px;width:28px;height:24px;border:1px solid #b5d5e0;border-radius:6px;background:#233e54;color:#fff;font:bold 16px system-ui}
+aside,footer{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+aside{top:16px;font-family:Georgia;font-size:19px}
+footer{bottom:22px;font-size:13px}
+#pad{display:none;bottom:36px;left:30px;width:112px;height:112px;border:2px solid #fffa;border-radius:50%;background:#18355560}
+#stick{margin:32px;width:44px;height:44px;border-radius:50%;background:#fff9}
+@media(pointer:coarse){#pad{display:block}footer{right:12px;left:auto;transform:none;font-size:0}footer:before{content:"Drag to look";font-size:13px}aside{left:auto;right:12px;transform:none;font-size:15px}main{background:linear-gradient(90deg,#081933db,transparent)}h1{text-shadow:0 2px 10px #081933}}
+@media(max-height:550px){button{min-height:0;padding:4px 14px}h1{font-size:38px;margin:6px 0}h1 br{display:none}h1{font-size:5vw}}
+@media(max-width:700px){aside{left:auto;right:8px;transform:none;font-size:14px}footer{white-space:normal;width:94%;text-align:center}}@media(pointer:coarse){footer{width:auto;max-width:48%}}
+canvas:focus{outline:none}
+#build{position:absolute;right:16px;bottom:12px;font:12px system-ui;text-shadow:0 1px 4px #123}
+#capture{top:66px;left:50%;transform:translateX(-50%);background:#ffdc95;color:#22243e;border-color:#fff0cf;box-shadow:0 3px 15px #19284766;white-space:nowrap;min-height:42px}
+#capture[hidden]{display:none}
+#notice{top:116px;left:50%;transform:translateX(-50%);background:#13243cef;padding:12px;border-radius:10px;text-align:center;width:min(90vw,400px);font-size:14px;pointer-events:none}
+body.touch #pad{display:block}
+body.touch footer{font-size:0;width:auto;right:12px;left:auto;transform:none}
+body.touch footer:before{content:"Drag to look";font-size:13px}
+body:not(.touch) #pad{display:none}
+body:not(.touch) footer{font-size:13px;max-width:96vw;width:max-content;white-space:normal}
+body:not(.touch) footer:before{content:none}
+#jump{display:none;right:20px;bottom:96px;min-height:60px;border-radius:30px}
+body.touch #jump{display:block}
+#hotbar{position:fixed;z-index:20;bottom:72px;left:50%;transform:translateX(-50%);display:none;gap:9px;pointer-events:auto}
+body.gameplay #hotbar{display:flex}
+.slot{width:70px;height:70px;min-height:0;padding:0;display:grid;place-items:center;background:#102846d9;border:2px solid #b8d5ed88;border-radius:8px;color:#fff9e9;position:relative}
+.slot.selected{border-color:#ffdc95;box-shadow:0 0 0 2px #ffdc9566;background:#2b4567e8}
+.slot small{position:absolute;left:5px;top:3px;font-size:10px;letter-spacing:0;color:#d6e7ff}
+.slot span{font-size:23px}
+#backpack{position:absolute;z-index:4;inset:0;display:none;align-items:center;justify-content:center;background:#07152dcc;pointer-events:auto}
+#backpack.show{display:flex}
+#backpack-card{width:min(430px,90vw);padding:24px;background:#102846f5;border:1px solid #bad7ed66;border-radius:18px;box-shadow:0 18px 70px #0008}
+#backpack-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+#backpack-head h2{margin:0;font:normal 30px Georgia}
+#backpack-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#backpack-grid .slot{width:auto;height:58px}
+#backpack-close{min-height:0;padding:7px 12px}
+body.touch #hotbar{bottom:88px;transform:translateX(-50%) scale(.78);transform-origin:bottom center}
+#cutscene{position:absolute;inset:0;z-index:5;display:none;align-items:flex-end;justify-content:center;padding:6vh 6vw 9vh;background:linear-gradient(180deg,transparent 42%,#07152ddd 100%);pointer-events:auto}
+#cutscene.show{display:flex}
+#cutscene-card{width:min(720px,92vw);text-align:center;text-shadow:0 2px 8px #07152d}
+#cutscene-kicker{font-size:12px;letter-spacing:3px;color:#ffdc96;font-weight:700}
+#cutscene-line{font:normal clamp(24px,4vw,48px)/1.08 Georgia;margin:12px 0 20px}
+#cutscene-next{margin:auto;min-height:0;background:#ffdc95;color:#302239;border-color:#fff0cf}
+#cutscene-skip{margin:10px auto 0;min-height:0;padding:9px 14px;background:#132b4dcc}
+</style>
+<canvas tabindex="-1"></canvas>
+<main><h1>Alvin and Sydney’s<br> <em>Christmas Adventure</em></h1><small>CHOOSE A CHAPTER</small>
+<span id=build></span><section></section></main>
+<div id=cutscene aria-live=polite><div id=cutscene-card><div id=cutscene-kicker>SNOWFALL ARRIVAL</div><div id=cutscene-line></div><button id=cutscene-next>Continue</button><button id=cutscene-skip>Skip intro</button></div></div>
+<nav hidden><button id=back>‹　Chapters</button><button id=bag-button aria-label="Open backpack with B" title="Open backpack (B)"><svg viewBox="0 0 76 84" stroke="#49291e" stroke-width="3" stroke-linejoin="round"><path fill="none" stroke-width="6" d="M26 16V9Q38 0 50 9V16"/><rect x="4" y="39" width="68" height="34" rx="8" fill="#92502d"/><rect x="11" y="13" width="54" height="65" rx="14" fill="#ac6034"/><path fill="#d58d50" d="M11 32V22Q12 12 38 12T65 22V32Q38 46 11 32Z"/><rect x="18" y="43" width="40" height="29" rx="7" fill="#773f27"/><path stroke="#e9ac70" stroke-width="1.5" stroke-dasharray="3 3" fill="none" d="M15 29Q38 41 61 29M22 66H54"/><path stroke="#fac376" stroke-width="7" d="M23 31v10m30-10v10"/></svg><span aria-hidden="true">B</span></button><button id=capture>Capture mouse</button><div hidden id=notice></div><aside></aside><footer>WASD / Arrows　 Move　　 Shift　 Run　　 Click to capture mouse　　 Esc　 Chapters</footer><button id=jump>Jump</button><div id=pad><div id=stick></div></div></nav>
+<div id=hotbar aria-label="Hotbar"></div>
+<div id=backpack><div id=backpack-card><div id=backpack-head><h2>Backpack</h2><button id=backpack-close>Close</button></div><div id=backpack-grid></div></div></div>
+<aside id=objective style="display:none;top:70px;left:50%;transform:translateX(-50%);white-space:normal;text-align:center;width:max-content;max-width:78vw;pointer-events:none"></aside>
+<div id=tree-dialogue hidden role=status style="position:absolute;bottom:10%;left:50%;transform:translateX(-50%);width:min(720px,90vw);padding:20px;background:#102846eb;border:1px solid #ffdc95;border-radius:12px;text-align:center;font:clamp(19px,4vw,32px) Georgia"></div>
+<style>body.gameplay #objective{display:block!important}</style>
+<style>
+#developer-stages{position:absolute;top:12px;right:12px;z-index:30;padding:10px;background:#102846f5;border:1px solid #b8d5ed88;border-radius:10px}
+#developer-stages summary{cursor:pointer}
+#developer-stages button{min-height:0;width:100%;margin-top:6px;padding:7px 10px}
+</style>
+<style>body.gameplay:has(#capture:not([hidden])) #objective{top:190px}</style>
+<style>
+#interact{position:absolute;bottom:155px;left:50%;translate:-50% 0;min-height:0;background:#ffdc95;color:#302239;z-index:2}
+#interact[hidden],body:not(.gameplay) #interact{display:none}
+#villager-line{position:absolute;left:50%;translate:-50% 0;bottom:215px;width:min(460px,88vw);padding:14px;background:#102846ef;border:1px solid #ffdc95;border-radius:10px;pointer-events:none;text-align:center}
+</style>
+<button id=interact hidden></button><div id=villager-line hidden role=status></div>
+<style>
+#minimap{position:absolute;right:18px;bottom:22px;width:clamp(132px,24vw,252px);aspect-ratio:1;border:2px solid #ffdc95;border-radius:50%;overflow:hidden;box-shadow:0 3px 16px #08193399;pointer-events:none}
+#minimap-view{width:100%;height:100%}
+#minimap-arrow{position:absolute;left:50%;top:50%;translate:-50% -50%;width:17px;height:22px;background:#ffcc74;clip-path:polygon(50% 0,100% 100%,50% 73%,0 100%);filter:drop-shadow(0 0 2px #192844)}
+body.touch #minimap{bottom:164px}
+@media(max-width:960px){#minimap{bottom:clamp(148px,35vh,220px);right:12px;width:clamp(132px,min(24vw,32vh),252px)}}
+</style>
+<div id=minimap hidden role=img aria-label="Minimap centered on Sydney, with her heading at the top"><canvas id=minimap-view></canvas><span id=minimap-arrow></span></div>
+<style>
+#task{position:absolute;top:126px;left:50%;translate:-50% 0;max-width:84vw;width:max-content;padding:9px 14px;border:1px solid #ffdc95;border-radius:9px;background:#102846ed;color:#ffe3a9;pointer-events:none;text-align:center;font-size:14px}
+body.gameplay:has(#capture:not([hidden])) #task{top:250px}
+body:not(.gameplay) #task{display:none}
+</style>
+<div id=task hidden role=status></div>
+<style>#ornament-count{position:absolute;left:16px;top:70px;padding:8px 11px;background:#102846ed;border:1px solid #ffdc95;border-radius:9px;color:#ffe3a9;font-size:13px;pointer-events:none}body:not(.gameplay) #ornament-count{display:none}</style>
+<div id=ornament-count hidden aria-label="Evil ornament progress"></div>
+<style>
+#health-hud{position:absolute;top:66px;right:18px;width:clamp(110px,18vw,190px);padding:8px 10px;border:1px solid #b8d5ed88;border-radius:10px;background:#102846ed;color:#eefaff;pointer-events:none}
+body:not(.gameplay) #health-hud{display:none}
+#health-label{display:flex;justify-content:space-between;gap:6px;margin-bottom:5px;font:700 11px system-ui}
+#health-track{height:8px;border-radius:8px;overflow:hidden;background:#07172e}
+#health-fill{height:100%;width:100%;border-radius:8px;background:linear-gradient(90deg,#d34861,#ff8790);transition:width .2s ease}
+</style>
+<div id="damage-flash" style="position:fixed;inset:0;pointer-events:none;opacity:0;z-index:15;background:radial-gradient(ellipse,#ff26330d 22%,#cd1025aa 95%)"></div><div id=health-hud role=img></div><div id=foe hidden><b></b><i></i></div>
+<style>
+#milo-choice{width:min(480px,90vw);padding:24px;color:#fff4dd;background:#102846;border:1px solid #ffdc95;border-radius:16px}
+#milo-choice::backdrop{background:#0b142980}
+#milo-choice p{line-height:1.5}
+#milo-comfort{background:#ffdc95;color:#302239;margin-bottom:10px}
+</style>
+<dialog id=milo-choice aria-labelledby=milo-name><strong id=milo-name>Milo</strong><p id=milo-question></p><button id=milo-comfort>Let him call you Mommy</button><button id=milo-refuse>Refuse</button></dialog>
+<style>
+#dojo{width:min(580px,94vw);max-height:94vh;padding:16px;background:#211924;color:#fff1d7;border:1px solid #d0a06e;border-radius:16px}
+#dojo::backdrop{background:#100d18c9}
+#dojo header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#dojo h2{font:normal clamp(20px,4vw,32px) Georgia;margin:0}
+#dojo button{min-height:0;padding:8px 12px}
+#dojo-message{min-height:2.6em;margin:8px 0;font-size:14px}
+#dojo[data-phase=intro] #dojo-field,#dojo[data-phase=intro] #dojo-pads,#dojo[data-phase=reward] #dojo-field,#dojo[data-phase=reward] #dojo-pads{display:none}
+#dojo-speaker{display:block;margin-top:16px;color:#ffdc95}
+#dojo-speaker:empty{display:none}
+#dojo[data-phase=intro] #dojo-message,#dojo[data-phase=reward] #dojo-message{font-size:16px;line-height:1.55}
+#dojo-field{position:relative;height:clamp(120px,44vh,390px);overflow:hidden;border:5px solid #593a32;border-radius:9px;background:repeating-linear-gradient(90deg,#291f2a30 0 calc(25% - 1px),#e5bc8055 calc(25% - 1px) 25%),radial-gradient(circle at 50% 22%,#dc775d 0 12%,transparent 12.5%),linear-gradient(#bfb08b,#8d5e52 74%,#40313b 75%,#271e29)}
+#dojo-field:after{content:"";position:absolute;top:82%;width:100%;height:3px;background:#ffe2a2;box-shadow:0 0 12px #ffba65;pointer-events:none}
+.dojo-board{position:absolute;width:19%;height:30px;transform:translateY(-50%);display:grid;place-items:center;background:repeating-linear-gradient(5deg,#bd8450 0 4px,#d4a373 4px 9px);border:2px solid #693b26;border-radius:4px;color:#2c1c20;font-weight:900}
+.dojo-board[hidden]{display:none}
+.dojo-board.broken{animation:board-break .27s ease-out both}
+@keyframes board-break{45%{transform:translateY(-50%) rotate(16deg) scale(1.23);filter:brightness(1.65)}100%{opacity:0;transform:translateY(-20%) rotate(34deg) scale(.72)}}
+#dojo-pads{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
+#dojo-pads button{justify-content:center;gap:4px;background:#49363b;color:#ffe0a0}
+#dojo-start{margin-top:8px;background:#ffe0a0;color:#33222b}
+#dojo-start[hidden]{display:none}
+</style>
+<dialog id=dojo aria-labelledby=dojo-title>
+<header><h2 id=dojo-title>Master Ren’s Dojo</h2><button id=dojo-exit>Leave</button></header>
+<strong id=dojo-speaker></strong><p id=dojo-message role=status></p>
+<div id=dojo-field aria-hidden=true><div id=dojo-boards></div></div>
+<div id=dojo-pads><button aria-label="Strike lane A">✊ A</button><button aria-label="Strike lane S">✊ S</button><button aria-label="Strike lane D">✊ D</button><button aria-label="Strike lane F">✊ F</button></div>
+<button id=dojo-start>Start trial</button>
+</dialog>
+<link rel="stylesheet" href="polish.css?v=55"><script src="polish.js?v=55"></script><script src=three.min.js></script><script src="forge.js?v=58"></script><style>
+#final-screen{position:fixed;inset:0;z-index:100;background:linear-gradient(#040718 0 4%,transparent 4% 96%,#040718 96%);pointer-events:none}
+#blackout{position:absolute;inset:0;background:black}
+#final-title,#chapter-end{position:absolute;bottom:8vh;width:100%;text-align:center;color:#fff4db;text-shadow:0 2px 7px #000,0 0 22px #02071b}
+#final-title small{font:700 clamp(11px,1.2vw,16px) system-ui;letter-spacing:.23em;text-transform:uppercase;color:#ffdb9b}
+#final-title strong,#chapter-end strong{display:block;font:normal clamp(25px,4vw,60px) Georgia;margin:8px}
+#chapter-end button{pointer-events:auto;background:#172341ed;border:1px solid #ffd592;margin:12px auto}
+body:has(#final-screen:not([hidden])) #developer-stages{display:none}
+</style>
+<div id="final-screen" hidden><div id="blackout"></div><div id="final-title"><small></small><strong></strong></div><div id="chapter-end" hidden><strong></strong><button onclick="closeFinale()">Return to chapters</button></div></div>
+<script src="finale.js?v=54"></script><script src="view.js?v=58"></script><link rel="stylesheet" href="menu.css?v=59"><script src="magic.js?v=58"></script><script src="game.js?v=59"></script></html>
+
